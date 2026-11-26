@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Game ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Press Start 2P', cursive;
+}
+
+/* ================= BACKGROUNDS ================= */
+
+#startScreen {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+
+    background: url("https://i.pinimg.com/736x/2c/5c/42/2c5c423b1653eb75f1cc238b0101fcce.jpg")
+    no-repeat center center/cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#gameScreen {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+
+    background: url("https://i.pinimg.com/736x/2c/5c/42/2c5c423b1653eb75f1cc238b0101fcce.jpg")
+    no-repeat center center/cover;
+}
+
+#messageScreen {
+    display: none;
+    width: 100%;
+    height: 100vh;
+
+    background: url("https://i.pinimg.com/736x/2c/5c/42/2c5c423b1653eb75f1cc238b0101fcce.jpg")
+    no-repeat center center/cover;
+
+    position: relative;
+    overflow-y: auto;
+}
+
+/* ================= OVERLAY FIX (IMPORTANT) ================= */
+#startScreen::before,
+#gameScreen::before,
+#messageScreen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 1;
+    pointer-events: none; /* 🔥 THIS FIXES BUTTON CLICK ISSUES */
+}
+
+/* make sure UI is above overlay */
+#startScreen > *,
+#gameScreen > *,
+#messageScreen > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* ================= BUTTONS ================= */
+.start-btn,
+.continue-btn {
+    font-family: 'Press Start 2P', cursive;
+    padding: 18px 50px;
+    background: #ff7aa2;
+    border: 4px solid white;
+    color: white;
+    cursor: pointer;
+    text-shadow: 0 0 12px white;
+    box-shadow: 0 0 20px rgba(255,255,255,0.8);
+    transition: 0.25s;
+}
+
+.start-btn:hover,
+.continue-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px rgba(255,255,255,1);
+}
+
+/* ================= CENTER UI ================= */
+.center-ui {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.title {
+    font-size: 42px;
+    color: white;
+    text-shadow: 0 0 18px white, 0 0 35px white, 4px 4px #ff6f91;
+}
+
+.level {
+    font-size: 12px;
+    color: white;
+    animation: glowPulse 1.6s infinite;
+}
+
+@keyframes glowPulse {
+    0% { transform: scale(1); text-shadow: 0 0 5px white; }
+    50% { transform: scale(1.1); text-shadow: 0 0 20px white; }
+    100% { transform: scale(1); text-shadow: 0 0 5px white; }
+}
+
+/* ================= MESSAGE BOX ================= */
+.message-box {
+    width: 75%;
+    max-width: 900px;
+
+    background: rgba(0, 0, 0, 0.72);
+    border: 3px solid white;
+    box-shadow: 0 0 35px white;
+
+    border-radius: 15px;
+    padding: 25px;
+white-space: pre-wrap;
+    margin: 80px auto;
+
+    overflow-y: auto;
+
+    font-family: 'Quicksand', sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+
+    /* stronger glow */
+    text-shadow:
+        0 0 6px rgba(255,255,255,0.6),
+        0 0 12px rgba(255,255,255,0.4),
+        0 0 18px rgba(255,80,150,0.3);
+color: rgba(255, 255, 255, 0.75);
+    
+}
+
+/* ================= HEARTS ================= */
+.heart {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: white;
+    transform: rotate(45deg);
+    animation: floatUp 6s linear infinite;
+    box-shadow: 0 0 12px white;
+    opacity: 0.9;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+}
+
+.heart::before { top: -5px; left: 0; }
+.heart::after { left: -5px; top: 0; }
+
+@keyframes floatUp {
+    from { transform: translateY(100vh) rotate(45deg); }
+    to { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+    <button class="start-btn" onclick="startGame()">START</button>
+</div>
+
+<div id="gameScreen">
+    <div class="center-ui">
+        <div class="title">HAPPY BIRTHDAY</div>
+        <div class="level">LEVEL 16 UNLOCKED</div>
+        <button class="continue-btn" onclick="openMessage()">CONTINUE</button>
+    </div>
+</div>
+
+<div id="messageScreen">
+    <div class="message-box">
+        we alredy know the story yeaheyah but im still gonna mention it because i think thats the most important part of it even though we met through a game i am so glad we joined that server and game at the same time just the way u can meet someone through something so pointless and random is crazy but anyway so like at first i gotta admit when we first did face reveals i was so nervous even tho i always got compliments by my looks it still felt like i was gonna get judged ye and anyway its safe to say that i was tweaking from the moment i saw u i cant describe it enough with words but you're so handsome and i mean it i didn't expect you to be a 10/10 just like that and find me pretty but honestly when u said im pretty and glazing me and shii i lowkey had a relief like i thought i would get blocked and ye from first impressions the conversations we had getting to know eachother were always so nice especially these late night talks we used to have just about life in general lowkey started to bring me peace and i mean that like these little moments always meant so much to me even with just the way u trusted me enough with some of ur secrets traumas the list goes on and on just opened up to me without feeling like u would get judged just means the world to me same goes for me i never felt judged by u uve always been so sweet to me and the way u always respected me and comforted me when i needed u the most is honestly so dreamy because everyone is so distracted with their own problems that they dont care or think about others that much which is fine obviously but coming from a guy is way different and the way u just always made sure im okay if ive eaten just the way u show me that u care everyday is one of the best feelings ever u always treated me in the best way possible and im so grateful for that and i hope i make u feel the same way because u deserve to be loved and feel seen ye ur past might have been bad but life goes on and we grow stronger by our mistakes and experiences and it does get better obviously u getting cheated on and bad things like that are horrible and i wish it never happened if i could prevent those from happening i would because its js terrible getting betrayed like that by someone u love and it hurts badly i dont know and ill never understand how anyone could hurt a sweet guy like u because for someone to do that they have to be completely out of their mind and heartless but im glad and im proud u got through it and ur better now. 
+
+besides the struggles we got past i have to say ur such an emotionally intelligent person especially for a guy u pass the limit because as u might know alot of guys lack alot of intelligence and u dont play about ur beliefs which is such a good thing and ur personality is amazing u got w humour u know when to joke and when to be serious in situations im trying to say ur not a bot like alot of people to sum it up and i love that so much its so hard to find people like that like i dont have to worry about if i say something wrong ur gonna get offended by it and start unnecessary arguments thats just not it so im glad i got someone i can make jokes with and communicate properly and its not only ur personality its also ur looks as i mentioned earlier ur so handsome i would eat u if i could our kids r gonna be so beautiful if we ever get to that point and i honestly dont know how it would be without u because u might not realize it but ur presence helps so much with alot of stuff going on like i know i got someone i can rely on ur basically like my second home because u always support me and ur so sweet and bro u dont realize how much i love u and how glad i am that we met if something happens to our relationship i honestly think its gonna be because of other people that might influence it because i dont believe u would leave like that yk what i mean 
+
+    </div>
+</div>
+
+<script>
+
+let heartsStarted = false;
+
+function startGame() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("gameScreen").style.display = "block";
+
+    if (!heartsStarted) {
+        heartsStarted = true;
+        setInterval(spawnHeart, 250);
+    }
+}
+
+function openMessage() {
+    document.getElementById("gameScreen").style.display = "none";
+    document.getElementById("messageScreen").style.display = "block";
+}
+
+function spawnHeart() {
+    const h = document.createElement("div");
+    h.classList.add("heart");
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+}
+
+</script>
+
+</body>
+</html>
